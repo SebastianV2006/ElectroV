@@ -1,0 +1,114 @@
+{% extends 'usuarios/base.html' %}
+{% load custom_filters %}
+{% block title %}Productos{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1 class="mb-4">🗂 Categorías</h1>
+  <div class="mb-4">
+    {% for cat in categorias %}
+      <a href="{% url 'filtrar_por_categoria' cat.id %}" class="btn btn-outline-primary me-2">{{ cat.nombre }}</a>
+    {% endfor %}
+  </div>
+
+  <h2 class="mb-4">
+    {% if categoria_actual %}
+      {{ categoria_actual.nombre }}
+    {% else %}
+      Todos los productos
+    {% endif %}
+  </h2>
+
+  <div class="row">
+    {% for p in productos %}
+      <div class="col-12 mb-4">
+        <div class="card flex-md-row shadow-sm h-100">
+          {% if p.imagen %}
+            <a href="{% url 'detalle_producto' p.id %}">
+              <img src="{{ p.imagen.url }}" class="img-fluid rounded-start" style="width: 200px; height: 200px; object-fit: cover;" alt="{{ p.nombre }}">
+            </a>
+          {% endif %}
+
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="card-title mb-2">
+                <a href="{% url 'detalle_producto' p.id %}" class="text-decoration-none text-dark">{{ p.nombre }}</a>
+              </h5>
+              <p class="card-text text-muted">{{ p.descripcion|truncatewords:25 }}</p>
+
+              <p class="mb-1">
+                {% if p.descuento > 0 %}
+                  <span class="text-danger text-decoration-line-through">${{ p.precio|currency_format }}</span><br>
+                  <span class="text-success fw-bold">${{ p.precio_con_descuento|currency_format }}</span>
+                {% else %}
+                  <span class="fw-bold text-primary">${{ p.precio|currency_format }}</span>
+                {% endif %}
+              </p>
+
+              {% if p.cantidad > 0 %}
+                <p class="text-success"><strong>Stock:</strong> {{ p.cantidad }} unidades</p>
+              {% else %}
+                <p class="text-danger"><strong>Stock:</strong> Agotado</p>
+              {% endif %}
+            </div>
+
+            <div class="mt-3 d-flex flex-wrap gap-2">
+              <a href="{% url 'detalle_producto' p.id %}" class="btn btn-outline-secondary btn-sm">👁 Ver más</a>
+
+              {% if user.is_staff %}
+                <a href="{% url 'producto_editar' p.id %}" class="btn btn-sm btn-warning">📝 Editar</a>
+                <a href="{% url 'producto_eliminar' p.id %}" class="btn btn-sm btn-danger">🗑 Eliminar</a>
+              {% endif %}
+
+              {% if p.cantidad > 0 %}
+                <form method="post" action="{% url 'agregar_al_carrito' p.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-primary">🛒 Agregar</button>
+                </form>
+              {% else %}
+                <button class="btn btn-sm btn-secondary" disabled>Agotado</button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No hay productos en esta categoría.</p>
+    {% endfor %}
+  </div>
+
+  {% if user.is_staff %}
+    <a href="{% url 'producto_crear' %}" class="btn btn-success mt-4">+ Agregar producto</a>
+  {% endif %}
+</div>
+
+{% if is_paginated %}
+  <nav aria-label="Navegación de páginas">
+    <ul class="pagination justify-content-center mt-4">
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page=1">&laquo; Primera</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+        </li>
+      {% endif %}
+
+      <li class="page-item active">
+        <span class="page-link">
+          Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+        </span>
+      </li>
+
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Última &raquo;</a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}
+{% endblock %}

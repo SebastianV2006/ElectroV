@@ -1,0 +1,209 @@
+{% extends "usuarios/base.html" %}
+{% load static %}
+
+{% block title %}Finalizar Compra{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="mb-4 text-center">Finalizar Compra</h2>
+
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Proceso de compra</h5>
+    </div>
+    <div class="card-body">
+      <!-- Steps indicators -->
+      <ul class="nav nav-pills mb-4 justify-content-center" id="checkoutSteps" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="step1-tab" data-bs-toggle="pill" data-bs-target="#step1" type="button" role="tab" aria-controls="step1" aria-selected="true">1. Datos personales</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="step2-tab" data-bs-toggle="pill" data-bs-target="#step2" type="button" role="tab" aria-controls="step2" aria-selected="false" disabled>2. Pago</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="step3-tab" data-bs-toggle="pill" data-bs-target="#step3" type="button" role="tab" aria-controls="step3" aria-selected="false" disabled>3. Confirmación</button>
+        </li>
+      </ul>
+
+      <form id="checkoutForm" method="post" action="{% url 'procesar_compra' %}">
+        {% csrf_token %}
+
+        <div class="tab-content">
+          <!-- Step 1 -->
+          <div class="tab-pane fade show active" id="step1" role="tabpanel" aria-labelledby="step1-tab">
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Nombre completo</label>
+              <input type="text" class="form-control" id="nombre" name="nombre" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="telefono" class="form-label">Teléfono</label>
+              <input type="tel" class="form-control" id="telefono" name="telefono" required pattern="[0-9]{7,15}" title="Solo números, entre 7 y 15 dígitos">
+            </div>
+            <div class="mb-3">
+              <label for="direccion" class="form-label">Dirección de envío</label>
+              <textarea class="form-control" id="direccion" name="direccion" rows="3" required></textarea>
+            </div>
+            <button type="button" class="btn btn-primary float-end" id="toStep2">Siguiente</button>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="tab-pane fade" id="step2" role="tabpanel" aria-labelledby="step2-tab">
+            <div class="mb-3">
+              <label for="metodo_pago" class="form-label">Método de pago</label>
+              <select class="form-select" id="metodo_pago" name="metodo_pago" required>
+                <option value="" disabled selected>Seleccione un método</option>
+                <option value="tarjeta">Tarjeta de crédito/débito</option>
+                <option value="paypal">PayPal</option>
+                <option value="contra_entrega">Contra entrega</option>
+              </select>
+            </div>
+
+            <!-- Aquí puedes agregar más campos dinámicos según método de pago -->
+            <div id="paymentDetails" style="display:none;">
+              <!-- Por ejemplo: tarjeta -->
+              <div id="tarjetaCampos" style="display:none;">
+                <div class="mb-3">
+                  <label for="numero_tarjeta" class="form-label">Número de tarjeta</label>
+                  <input type="text" class="form-control" id="numero_tarjeta" name="numero_tarjeta" pattern="[0-9]{13,16}" title="Entre 13 y 16 dígitos">
+                </div>
+                <div class="mb-3">
+                  <label for="fecha_exp" class="form-label">Fecha de expiración</label>
+                  <input type="month" class="form-control" id="fecha_exp" name="fecha_exp">
+                </div>
+                <div class="mb-3">
+                  <label for="cvv" class="form-label">CVV</label>
+                  <input type="text" class="form-control" id="cvv" name="cvv" pattern="[0-9]{3,4}" title="3 o 4 dígitos">
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-secondary" id="backToStep1">Anterior</button>
+            <button type="button" class="btn btn-primary float-end" id="toStep3">Siguiente</button>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="tab-pane fade" id="step3" role="tabpanel" aria-labelledby="step3-tab">
+            <h5>Revisa tu pedido antes de confirmar</h5>
+
+            <div class="mb-3">
+              <strong>Nombre:</strong> <span id="confirmNombre"></span><br>
+              <strong>Email:</strong> <span id="confirmEmail"></span><br>
+              <strong>Teléfono:</strong> <span id="confirmTelefono"></span><br>
+              <strong>Dirección:</strong> <span id="confirmDireccion"></span><br>
+              <strong>Método de pago:</strong> <span id="confirmMetodoPago"></span>
+            </div>
+
+            <button type="button" class="btn btn-secondary" id="backToStep2">Anterior</button>
+            <button type="submit" class="btn btn-success float-end">Confirmar compra</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- JS para controlar los pasos -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toStep2Btn = document.getElementById('toStep2');
+    const toStep3Btn = document.getElementById('toStep3');
+    const backToStep1Btn = document.getElementById('backToStep1');
+    const backToStep2Btn = document.getElementById('backToStep2');
+    const metodoPagoSelect = document.getElementById('metodo_pago');
+    const paymentDetails = document.getElementById('paymentDetails');
+    const tarjetaCampos = document.getElementById('tarjetaCampos');
+
+    // Funciones para cambiar pestañas
+    const showStep = (stepNum) => {
+      const steps = ['step1', 'step2', 'step3'];
+      steps.forEach(step => {
+        const el = document.getElementById(step);
+        const tabBtn = document.querySelector(`[data-bs-target="#${step}"]`);
+        if (step === stepNum) {
+          el.classList.add('show', 'active');
+          tabBtn.classList.add('active');
+          tabBtn.removeAttribute('disabled');
+          tabBtn.setAttribute('aria-selected', 'true');
+        } else {
+          el.classList.remove('show', 'active');
+          tabBtn.classList.remove('active');
+          tabBtn.setAttribute('aria-selected', 'false');
+          if (step !== stepNum && step !== 'step1') {
+            tabBtn.setAttribute('disabled', true);
+          }
+        }
+      });
+    };
+
+    // Paso 1 -> Paso 2
+    toStep2Btn.addEventListener('click', () => {
+      const nombre = document.getElementById('nombre');
+      const email = document.getElementById('email');
+      const telefono = document.getElementById('telefono');
+      const direccion = document.getElementById('direccion');
+      if (!nombre.checkValidity() || !email.checkValidity() || !telefono.checkValidity() || !direccion.checkValidity()) {
+        alert('Por favor completa todos los campos correctamente antes de continuar.');
+        return;
+      }
+      showStep('step2');
+    });
+
+    // Paso 2 -> Paso 3
+    toStep3Btn.addEventListener('click', () => {
+      const metodoPago = metodoPagoSelect.value;
+      if (!metodoPago) {
+        alert('Selecciona un método de pago.');
+        return;
+      }
+      // Si es tarjeta, validar campos extra
+      if (metodoPago === 'tarjeta') {
+        const numeroTarjeta = document.getElementById('numero_tarjeta');
+        const fechaExp = document.getElementById('fecha_exp');
+        const cvv = document.getElementById('cvv');
+        if (!numeroTarjeta.checkValidity() || !fechaExp.value || !cvv.checkValidity()) {
+          alert('Por favor completa los datos de la tarjeta correctamente.');
+          return;
+        }
+      }
+      // Mostrar resumen en paso 3
+      document.getElementById('confirmNombre').textContent = document.getElementById('nombre').value;
+      document.getElementById('confirmEmail').textContent = document.getElementById('email').value;
+      document.getElementById('confirmTelefono').textContent = document.getElementById('telefono').value;
+      document.getElementById('confirmDireccion').textContent = document.getElementById('direccion').value;
+      const metodoTexto = {
+        'tarjeta': 'Tarjeta de crédito/débito',
+        'paypal': 'PayPal',
+        'contra_entrega': 'Contra entrega'
+      };
+      document.getElementById('confirmMetodoPago').textContent = metodoTexto[metodoPago] || '';
+
+      showStep('step3');
+    });
+
+    // Volver pasos
+    backToStep1Btn.addEventListener('click', () => showStep('step1'));
+    backToStep2Btn.addEventListener('click', () => showStep('step2'));
+
+    // Mostrar campos tarjeta solo si método es tarjeta
+    metodoPagoSelect.addEventListener('change', () => {
+      if (metodoPagoSelect.value === 'tarjeta') {
+        paymentDetails.style.display = 'block';
+        tarjetaCampos.style.display = 'block';
+        document.getElementById('numero_tarjeta').required = true;
+        document.getElementById('fecha_exp').required = true;
+        document.getElementById('cvv').required = true;
+      } else {
+        paymentDetails.style.display = 'none';
+        tarjetaCampos.style.display = 'none';
+        document.getElementById('numero_tarjeta').required = false;
+        document.getElementById('fecha_exp').required = false;
+        document.getElementById('cvv').required = false;
+      }
+    });
+  });
+</script>
+{% endblock %}

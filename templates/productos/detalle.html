@@ -1,0 +1,79 @@
+{% extends 'usuarios/base.html' %}
+{% load custom_filters %}
+{% block title %}{{ object.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row shadow rounded p-4" style="background-color: #ffffff;">
+    
+    <!-- Imagen producto -->
+    <div class="col-md-5 d-flex align-items-center justify-content-center">
+      {% if object.imagen %}
+        <img src="{{ object.imagen.url }}" alt="{{ object.nombre }}" class="img-fluid rounded" style="max-height: 400px; object-fit: contain;">
+      {% else %}
+        <div class="alert alert-warning">Este producto no tiene imagen.</div>
+      {% endif %}
+    </div>
+
+    <!-- Información producto -->
+    <div class="col-md-7">
+      <h2 class="mb-3" style="color: #003399; font-weight: 700;">{{ object.nombre }}</h2>
+      <p class="text-secondary fs-5">{{ object.descripcion }}</p>
+
+      <!-- Precio y descuento -->
+      <div class="mb-4">
+        {% if object.descuento > 0 %}
+          <h3>
+            <span class="text-muted fs-5" style="text-decoration: line-through;">${{ object.precio|currency_format }}</span>
+            <span class="text-danger fs-3 ms-3">${{ object.precio_con_descuento|currency_format }}</span>
+          </h3>
+          <span class="badge bg-warning text-dark fs-6">Descuento {{ object.descuento }}%</span>
+        {% else %}
+          <h3 class="text-primary">${{ object.precio|currency_format }}</h3>
+        {% endif %}
+      </div>
+
+      <!-- Stock -->
+      {% if object.cantidad > 0 %}
+        <p class="text-success fs-6 fw-semibold">
+          <i class="bi bi-check-circle-fill"></i> Stock disponible: {{ object.cantidad }} unidades
+        </p>
+      {% else %}
+        <p class="text-danger fs-6 fw-semibold">
+          <i class="bi bi-x-circle-fill"></i> Producto agotado
+        </p>
+      {% endif %}
+
+      <!-- Botones -->
+      <div class="mt-4 d-flex gap-3 flex-wrap">
+        {% if object.cantidad > 0 %}
+          <form action="{% url 'agregar_al_carrito' object.id %}" method="post" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary btn-lg px-4" style="background-color: #1100ff; border:none; font-weight: 700;">
+              <i class="bi bi-cart-plus"></i> Agregar al carrito
+            </button>
+          </form>
+        {% else %}
+          <button class="btn btn-secondary btn-lg px-4" disabled>
+            <i class="bi bi-x-circle"></i> Agotado
+          </button>
+        {% endif %}
+        
+        <a href="{% url 'productos' %}" class="btn btn-outline-primary btn-lg px-4" style="border-color: #003399; color: #003399; background-color: #ffffff;" >
+          <i class="bi bi-arrow-left"></i> Volver al catálogo
+        </a>
+      </div>
+
+      <!-- Información adicional -->
+      <div class="mt-5 p-3" style="background-color: #f2f8ff; border-radius: 8px;">
+        <h5 style="color: #003399; font-weight: 600;">¿Por qué comprar con nosotros?</h5>
+        <ul class="list-unstyled mt-3" style="color: #333;">
+          <li><i class="bi bi-truck me-2 text-primary"></i> Envío rápido y seguro a todo el país</li>
+          <li><i class="bi bi-arrow-repeat me-2 text-primary"></i> Cambios y devoluciones fáciles</li>
+          <li><i class="bi bi-shield-check me-2 text-primary"></i> Garantía de calidad y satisfacción</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

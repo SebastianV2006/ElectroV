@@ -1,0 +1,77 @@
+{% extends 'usuarios/base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}Carrito de compras{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4"><i class="fas fa-shopping-cart"></i> Carrito de compras</h2>
+
+  {% if carrito_items %}
+  <div class="table-responsive shadow-sm">
+    <table class="table table-hover align-middle text-center">
+      <thead class="table-primary">
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Stock disponible</th>
+          <th>Precio Unitario</th>
+          <th>Subtotal</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in carrito_items %}
+        <tr>
+          <td>
+            <strong>{{ item.producto.nombre }}</strong><br>
+            <small class="text-muted">{{ item.producto.descripcion|truncatechars:40 }}</small>
+          </td>
+          <td>{{ item.cantidad }}</td>
+          <td>{{ item.producto.cantidad }}</td>
+          <td>
+            {% if item.producto.descuento > 0 %}
+              <span class="text-muted" style="text-decoration: line-through;">${{ item.producto.precio|currency_format }}</span><br>
+              <span class="text-success fw-bold">${{ item.producto.precio_con_descuento|currency_format }}</span>
+            {% else %}
+              <span class="fw-bold">${{ item.producto.precio|currency_format }}</span>
+            {% endif %}
+          </td>
+          <td class="fw-semibold">${{ item.subtotal|currency_format }}</td>
+          <td>
+            <form action="{% url 'eliminar_del_carrito' item.producto.id %}" method="post">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-danger">🗑 Eliminar</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="text-end mt-4">
+    <h4 class="fw-bold">Total: ${{ total|currency_format }}</h4>
+    {% if monto_descuento > 0 %}
+      <p class="text-success"><strong>Descuento aplicado:</strong> ${{ monto_descuento|currency_format }}</p>
+    {% endif %}
+  </div>
+
+  <div class="d-flex justify-content-between mt-4">
+    <a href="{% url 'productos' %}" class="btn btn-outline-secondary">← Seguir comprando</a>
+
+    <form action="{% url 'vaciar_carrito' %}" method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-danger">🗑 Vaciar carrito</button>
+    </form>
+
+    <a href="{% url 'checkout' %}" class="btn btn-success">✅ Finalizar compra</a>
+  </div>
+
+  {% else %}
+    <div class="alert alert-info mt-4">Tu carrito está vacío. ¡Empieza a comprar!</div>
+    <a href="{% url 'productos' %}" class="btn btn-primary mt-3">Ver productos</a>
+  {% endif %}
+</div>
+{% endblock %}

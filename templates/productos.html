@@ -1,0 +1,148 @@
+{% extends 'usuarios/base.html' %}
+{% load custom_filters %}
+{% load static %}
+{% block title %}Catálogo{% endblock %}
+{% block content %}
+
+<!-- Menú de Categorías -->
+<nav class="bg-white border-bottom shadow-sm mb-4">
+  <div class="container py-3">
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      {% for categoria in categorias %}
+        <a href="{% url 'productos_por_categoria' categoria.slug %}" class="categoria-chip {% if categoria_actual.slug == categoria.slug %}active{% endif %}">
+        <i class="bi bi-box-seam"></i> {{ categoria.nombre }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</nav>
+<div class="container mt-3">
+  <h2 class="mb-3">
+    {% if categoria_actual %}
+      {{ categoria_actual.nombre }}
+    {% else %}
+      Todos los productos
+    {% endif %}
+  </h2>
+
+  {% if productos %}
+    <div class="d-flex flex-column gap-4">
+      {% for p in productos %}
+        <div class="card shadow-sm flex-row align-items-center">
+          <!-- Imagen del producto -->
+          <div class="p-3">
+            {% if p.imagen %}
+              <img src="{{ p.imagen.url }}" alt="{{ p.nombre }}" style="width: 180px; height: auto;">
+            {% else %}
+              <img src="{% static 'img/placeholder.png' %}" alt="Sin imagen" style="width: 180px;">
+            {% endif %}
+          </div>
+
+          <!-- Información del producto -->
+          <div class="card-body">
+            <h5 class="card-title mb-2">
+              {{ p.nombre }}
+              {% if p.descuento > 0 %}
+                <span class="badge bg-danger ms-2">Descuento</span>
+              {% endif %}
+              {% if p.es_nuevo %}
+                <span class="badge bg-success ms-2">Nuevo</span>
+              {% endif %}
+            </h5>
+
+            <p class="card-text text-muted mb-2">{{ p.descripcion|truncatechars:140 }}</p>
+
+            <!-- Precio -->
+            <p class="mb-1 precio-producto">
+              {% if p.descuento > 0 %}
+                <span class="precio-original">${{ p.precio|currency_format }}</span>
+                <span class="precio-descuento">${{ p.precio_con_descuento|currency_format }}</span>
+              {% else %}
+                <span class="precio-normal">${{ p.precio|currency_format }}</span>
+              {% endif %}
+            </p>
+
+            <!-- Stock -->
+            <p class="mb-2">
+              {% if p.cantidad > 0 %}
+                <span class="text-success"><strong>Stock:</strong> {{ p.cantidad }} unidades</span>
+              {% else %}
+                <span class="text-danger"><strong>Stock:</strong> Agotado</span>
+              {% endif %}
+            </p>
+
+            <!-- Botones de acción -->
+            <div class="d-flex flex-wrap gap-2 mt-3 align-items-center">
+              {% if user.is_staff %}
+                <a href="{% url 'producto_editar' p.id %}" class="btn-action btn-edit">
+                  <i class="bi bi-pencil-fill"></i> Editar
+                </a>
+                <a href="{% url 'producto_eliminar' p.id %}" class="btn-action btn-delete">
+                  <i class="bi bi-trash-fill"></i> Eliminar
+                </a>
+              {% elif p.cantidad > 0 %}
+                <form action="{% url 'agregar_al_carrito' p.id %}" method="post" class="d-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-action btn-add">
+                    <i class="bi bi-cart-plus"></i> Agregar
+                  </button>
+                </form>
+              {% else %}
+                <button class="btn btn-secondary btn-action" disabled>Agotado</button>
+              {% endif %}
+
+              <!-- Ver más -->
+              <a href="{% url 'producto_detalle' p.pk %}" class="btn-action btn-outline-secondary">
+                <i class="bi bi-eye"></i> Ver más
+              </a>
+            </div>
+
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Paginación -->
+    {% if is_paginated %}
+      <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+          {% if page_obj.has_previous %}
+            <li class="page-item">
+              <a class="page-link" href="?page=1">&laquo; Primera</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+            </li>
+          {% endif %}
+
+          <li class="page-item active">
+            <span class="page-link">
+              Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+            </span>
+          </li>
+
+          {% if page_obj.has_next %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Última &raquo;</a>
+            </li>
+          {% endif %}
+        </ul>
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="alert alert-warning mt-4">
+      No hay productos en esta categoría.
+    </div>
+  {% endif %}
+
+  {% if user.is_staff %}
+    <a href="{% url 'producto_crear' %}" class="btn btn-success mt-4">
+      <i class="bi bi-plus-circle"></i> Agregar producto
+    </a>
+  {% endif %}
+</div>
+
+{% endblock %}

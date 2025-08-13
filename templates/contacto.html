@@ -1,0 +1,31 @@
+{% extends 'usuarios/base.html' %}
+{% load static %}
+
+{% block title %}Contacto{% endblock %}
+
+{% block content %}
+<div class="contact-form-container">
+  <div class="contact-icon">📩</div>
+  <h2>Contáctanos</h2>
+  <p>¿Dudas, sugerencias o ayuda? Completa el formulario y te responderemos pronto.</p>
+
+  <form method="post">
+    {% csrf_token %}
+    
+    <label for="nombre">Nombre</label>
+    <input type="text" name="nombre" placeholder="Tu nombre completo" required>
+
+    <label for="email">Correo electrónico</label>
+    <input type="email" name="email" placeholder="tu@correo.com" required>
+
+    <label for="mensaje">Mensaje</label>
+    <textarea name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+
+    <label for="id_imagen" class="form-label">Adjuntar imagen (opcional)</label>
+    {{ form.imagen }}
+
+    <button type="submit">Enviar mensaje</button>
+  </form>
+</div>
+
+{% endblock %}

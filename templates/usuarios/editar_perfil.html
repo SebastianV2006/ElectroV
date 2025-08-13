@@ -1,0 +1,23 @@
+{% extends "usuarios/base.html" %}
+{% load static %}
+{% block title %}Editar Perfil{% endblock %}
+
+{% block content %}
+<div class="edit-profile-container">
+    <h2>Editar Perfil</h2>
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        
+        <h4>Datos de usuario</h4>
+        {{ user_form.as_p }}
+
+        <h4>Datos de perfil</h4>
+        {{ perfil_form.as_p }}
+
+        <div class="form-actions">
+            <button type="submit" class="save-btn">Guardar cambios</button>
+            <a href="{% url 'ver_perfil' %}" class="cancel-btn">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

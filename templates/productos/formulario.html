@@ -1,0 +1,13 @@
+{% extends 'usuarios/base.html' %}
+{% block title %}{% if view.object %}Editar producto{% else %}Nuevo producto{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">{% if view.object %}Editar producto{% else %}Nuevo producto{% endif %}</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Guardar</button>
+  </form>
+</div>
+{% endblock %}

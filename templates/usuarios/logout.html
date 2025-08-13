@@ -1,0 +1,10 @@
+{% extends 'usuarios/base.html' %}
+{% block title %}Sesión cerrada{% endblock %}
+{% block extrahead %}<meta http-equiv="refresh" content="3;url={% url 'inicio' %}">{% endblock %}
+{% block content %}
+<div class="container text-center mt-5">
+  <h2 class="mb-4">¡Has cerrado sesión correctamente!</h2>
+  <p>Te redirigiremos al inicio en unos segundos…</p>
+  <a href="{% url 'inicio' %}" class="btn btn-primary mt-3">Volver al inicio ahora</a>
+</div>
+{% endblock %}

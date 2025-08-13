@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}ElectroV{% endblock %}</title>
+
+  <!-- Logo -->
+  <link rel="icon" href="{% static 'img/logo.png' %}" type="image/png">
+
+  <!-- Bootstrap y Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Fuente y estilos -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/estilos.css' %}" />
+</head>
+<body style="font-family: 'Inter', sans-serif;">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-bg-animated py-3">
+    <div class="container-fluid px-4">
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'inicio' %}">
+        <img src="{% static 'img/logo.png' %}" alt="ElectroV logo" style="height: 60px;" class="me-2" />
+        <span class="fw-bold fs-4 text-white"></span>
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navbar content -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        
+        <!-- Search form -->
+        <form method="get" action="{% url 'buscar_productos' %}" class="d-flex mx-auto search-form" role="search">
+          <input class="form-control me-2" type="search" name="q" placeholder="¿Qué buscas hoy?" aria-label="Buscar" value="{{ query|default:'' }}">
+          <button class="btn btn-light" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+
+        <!-- Right actions -->
+        <ul class="navbar-nav ms-auto align-items-center gap-2">
+          {% if user.is_authenticated %}
+            <!-- Usuario -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle fs-5"></i>
+                {{ user.username }}
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <a class="dropdown-item" href="{% url 'ver_perfil' %}">
+                    <i class="bi bi-eye"></i> Ver perfil
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{% url 'editar_perfil' %}">
+                    <i class="bi bi-pencil-square"></i> Editar perfil
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Logout -->
+            <li class="nav-item">
+              <form method="post" action="{% url 'logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-light btn-sm" title="Cerrar sesión">
+                  <i class="bi bi-box-arrow-right"></i>
+                </button>
+              </form>
+            </li>
+          {% else %}
+            <!-- Login/Register compact -->
+            <li class="nav-item">
+              <a class="btn btn-outline-light btn-sm" href="{% url 'login' %}" title="Iniciar sesión">
+                <i class="bi bi-box-arrow-in-right"></i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-outline-light btn-sm" href="{% url 'registro' %}" title="Registrarse">
+                <i class="bi bi-person-plus"></i>
+              </a>
+            </li>
+          {% endif %}
+
+          <!-- Carrito -->
+          <li class="nav-item position-relative">
+            <a class="nav-link text-white" href="{% url 'ver_carrito' %}">
+              <i class="bi bi-cart fs-5"></i>
+              {% if request.session.carrito %}
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                  {{ request.session.carrito|length }}
+                </span>
+              {% endif %}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido -->
+  <main class="main-content py-4">
+    <div class="container">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <hr class="my-5">
+  <footer class="footer-section bg-dark text-white pt-5 pb-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5 class="mb-3">Contáctanos</h5>
+          <p><i class="bi bi-geo-alt-fill me-2"></i> Diagonal 23k #96F-62 interior 2</p>
+          <p><i class="bi bi-telephone-fill me-2"></i> +57 313 891 3918</p>
+          <p><i class="bi bi-envelope-fill me-2"></i> info@electrov.com</p>
+          <li><a href="{% url 'contacto' %}" class="footer-link">Contactenos</a></li>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5 class="mb-3">Enlaces útiles</h5>
+          <ul class="list-unstyled">
+            <li><a href="{% url 'inicio' %}" class="footer-link">Inicio</a></li>
+            <li><a href="{% url 'productos' %}" class="footer-link">Productos</a></li>
+            <li><a href="{% url 'login' %}" class="footer-link">Iniciar sesión</a></li>
+            <li><a href="{% url 'registro' %}" class="footer-link">Registrarse</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5 class="mb-3">Síguenos</h5>
+          <a href="#" class="social-icon me-3"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon me-3"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="social-icon me-3"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <hr class="bg-white">
+      <div class="text-center small">© 2025 ElectroV. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,711 @@
+/* ---------------- TIPOGRAFÍA Y FONDO GENERAL ---------------- */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------- NAVBAR ESTILO FUTURISTA ---------------- */
+.navbar-bg-animated {
+  background: linear-gradient(270deg, #0062E6, #33D9FF, #0062E6);
+  background-size: 600% 600%;
+  animation: navbarGradientAnimation 10s ease infinite;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes navbarGradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* NAVBAR ancho mayor y centrada */
+.navbar {
+  justify-content: center;
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
+
+.navbar .container-fluid {
+  max-width: 1400px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Enlaces de navbar */
+.navbar .nav-link {
+  color: white !important;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+  color: #000 !important;
+}
+
+/* Marca (ElectroV) */
+.navbar-brand span {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* Buscador centrado y mejorado */
+.search-form {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-form input {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.search-form button {
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: white;
+  color: black;
+  border: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.3s ease;
+}
+
+.search-form button:hover {
+  background-color: #f0f0f0;
+}
+
+/* Compactar íconos login/register */
+.navbar .btn-outline-light.btn-sm {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Badges para carrito */
+.navbar .badge {
+  font-size: 0.7rem;
+  padding: 0.35em 0.5em;
+}
+
+/* ---------------- HERO SECTION ---------------- */
+.hero-section {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  padding: 100px 40px;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 3rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+  animation: glow 6s infinite linear;
+  z-index: 0;
+}
+
+.hero-section h1,
+.hero-section p {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes glow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---------------- BOTONES ---------------- */
+  .btn-action {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    user-select: none;
+    text-decoration: none;
+  }
+
+  .btn-action i {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .btn-add {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+  }
+
+  .btn-add:hover, .btn-add:focus {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    box-shadow: 0 0 8px rgba(0, 86, 179, 0.6);
+  }
+
+  .btn-add:hover i {
+    transform: translateX(3px);
+  }
+
+  .btn-edit {
+    background-color: #17a2b8;
+    color: white;
+    border-color: #17a2b8;
+  }
+
+  .btn-edit:hover, .btn-edit:focus {
+    background-color: #117a8b;
+    border-color: #117a8b;
+    box-shadow: 0 0 8px rgba(17, 122, 139, 0.6);
+  }
+
+  .btn-edit:hover i {
+    transform: rotate(15deg);
+  }
+
+  .btn-delete {
+    background-color: #dc3545;
+    color: white;
+    border-color: #dc3545;
+  }
+
+  .btn-delete:hover, .btn-delete:focus {
+    background-color: #a71d2a;
+    border-color: #a71d2a;
+    box-shadow: 0 0 8px rgba(167, 29, 42, 0.6);
+  }
+
+  .btn-delete:hover i {
+    transform: scale(1.2);
+  }
+
+  .btn-secondary[disabled] {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.7;
+    color: #e2e6ea;
+  }
+
+  .btn-outline-secondary {
+    color: #007bff;
+    border-color: #007bff;
+    background-color: transparent;
+  }
+
+  .btn-outline-secondary:hover, .btn-outline-secondary:focus {
+    background-color: #007bff;
+    color: white;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.6);
+  }
+
+  .btn-outline-secondary:hover i {
+    transform: scale(1.1);
+  }
+/* ---------------- TARJETAS ---------------- */
+.card-title {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+.card {
+  border: none;
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+/* ---------------- TARJETAS HORIZONTALES ---------------- */
+.card-horizontal {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+  position: relative;
+}
+
+.card-horizontal img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.card-horizontal:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-horizontal .card-body {
+  padding: 16px;
+  flex-grow: 1;
+  position: relative;
+}
+
+/* Precios */
+.precio-producto {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.precio-original {
+  text-decoration: line-through;
+  color: #888;
+  margin-right: 10px;
+}
+
+.precio-descuento {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.precio-normal {
+  font-weight: bold;
+}
+
+/* Badges */
+.badge {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+/* Botones de acción */
+.card-horizontal .btn {
+  font-size: 0.9rem;
+}
+
+/* Enlace invisible que hace clickeable toda la ficha */
+.stretched-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+
+/* ---------------- FOOTER ---------------- */
+.footer-section {
+  background: #111;
+  color: #eee;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.footer-section h5 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #00c6fb;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.footer-link {
+  color: #ccc;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #00c6fb;
+}
+
+.social-icon {
+  color: #ccc;
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.social-icon:hover {
+  color: #00c6fb;
+}
+
+/* ---------------- ALERTAS ---------------- */
+.alert {
+  font-size: 0.95rem;
+  border-radius: 0.5rem;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+  .search-form {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .search-form input,
+  .search-form button {
+    width: 100%;
+  }
+
+  .navbar .nav-link span {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-section p {
+    font-size: 1rem;
+  }
+}
+
+/* ---------------- BOTONES DE ACCIÓN EN TARJETAS ---------------- */
+.card .d-flex.gap-2 {
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.card .btn {
+  font-weight: 500;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid transparent;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: auto;
+  min-width: 110px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Íconos */
+.btn .bi {
+  font-size: 1rem;
+}
+
+/* ---------------- FORMULARIO DE CONTACTO ---------------- */
+.contact-form-container {
+  max-width: 600px;
+  margin: 3rem auto;
+  background: white;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  font-family: 'Inter', sans-serif;
+}
+
+.contact-form-container h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #003366;
+}
+
+.contact-form-container p {
+  text-align: center;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  color: #333;
+}
+
+.contact-form-container label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.contact-form-container input,
+.contact-form-container textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form-container input:focus,
+.contact-form-container textarea:focus {
+  border-color: #00c6fb;
+  box-shadow: 0 0 5px rgba(0, 198, 251, 0.4);
+  outline: none;
+}
+
+.contact-form-container button {
+  background: linear-gradient(90deg, #0062E6, #33D9FF);
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.4s, transform 0.2s;
+  box-shadow: 0 5px 15px rgba(0, 98, 230, 0.3);
+}
+
+.contact-form-container button:hover {
+  background: linear-gradient(90deg, #0052c2, #1bcfff);
+  transform: scale(1.03);
+}
+
+/* Icono grande centrado encima del título */
+.contact-icon {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+.edit-profile-container {
+  max-width: 600px;
+  margin: 3rem auto;
+  background: white;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  font-family: 'Inter', sans-serif;
+  color: #212529;
+}
+
+.edit-profile-container h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #0062E6;
+  text-align: center;
+}
+
+.edit-profile-container label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+  color: #333;
+}
+
+.edit-profile-container input[type="text"],
+.edit-profile-container input[type="email"],
+.edit-profile-container input[type="tel"],
+.edit-profile-container input[type="file"] {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.edit-profile-container input[type="text"]:focus,
+.edit-profile-container input[type="email"]:focus,
+.edit-profile-container input[type="tel"]:focus,
+.edit-profile-container input[type="file"]:focus {
+  border-color: #0062E6;
+  box-shadow: 0 0 5px rgba(0, 98, 230, 0.4);
+  outline: none;
+}
+
+.edit-profile-container .form-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.edit-profile-container button {
+  flex-grow: 1;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+  font-weight: 600;
+}
+
+.edit-profile-container button.save-btn {
+  background-color: #0062E6;
+  color: white;
+}
+
+.edit-profile-container button.save-btn:hover {
+  background-color: #004bb5;
+}
+
+.edit-profile-container button.cancel-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.edit-profile-container button.cancel-btn:hover {
+  background-color: #5a6268;
+}
+
+/* Estilo para el link de la foto actual */
+.edit-profile-container .current-photo {
+  display: block;
+  margin-top: 0.3rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #0062E6;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.edit-profile-container .current-photo:hover {
+  color: #004bb5;
+}
+
+/* ---------------- BOTONES PERSONALIZADOS ---------------- */
+
+.btn-action {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  transition: all 0.3s ease-in-out;
+  text-align: center;
+}
+
+/* Botón Editar */
+.btn-edit {
+  color: #0d6efd;
+  background-color: #e9f3ff;
+  border: 1.5px solid #0d6efd;
+}
+
+.btn-edit:hover {
+  background-color: #0d6efd;
+  color: white;
+  box-shadow: 0 0 10px rgba(13, 110, 253, 0.3);
+}
+
+/* Botón Eliminar */
+.btn-delete {
+  color: #dc3545;
+  background-color: #ffe6e9;
+  border: 1.5px solid #dc3545;
+}
+
+.btn-delete:hover {
+  background-color: #dc3545;
+  color: white;
+  box-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+}
+
+/* Botón Agregar */
+.btn-add {
+  color: white;
+  background-color: #0062e6;
+  border: 1.5px solid #0062e6;
+}
+
+.btn-add:hover {
+  background-color: #004bb5;
+  border-color: #004bb5;
+  box-shadow: 0 0 10px rgba(0, 98, 230, 0.4);
+}
+
+/* Íconos más alineados */
+.btn .bi {
+  font-size: 1rem;
+}
+
+.bg-primary{
+  background: linear-gradient(270deg, #0062E6, #33D9FF, #0062E6);
+  background-size: 600% 600%;
+  animation: navbarGradientAnimation 8s ease infinite;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-lg {
+  color: white;
+  background-color: #0062e6;
+  border: 1.5px solid #0062e6;
+}
+
+/*------- Categorias -------*/
+.categoria-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 20px;
+  background-color: #f1f3f5;
+  color: #333;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  border: 2px solid transparent;
+}
+
+.categoria-chip i {
+  margin-right: 8px;
+  font-size: 1.1rem;
+  color: #0062E6;
+}
+
+.categoria-chip:hover {
+  background-color: #e0f0ff;
+  color: #0062E6;
+  border-color: #0062E6;
+  box-shadow: 0 4px 12px rgba(0, 98, 230, 0.2);
+  transform: translateY(-2px);
+}
+
+.categoria-chip.active {
+  background-color: #0062E6;
+  color: white;
+  border-color: #004bb5;
+}
+
+.categoria-chip.active i {
+  color: white;
+}
